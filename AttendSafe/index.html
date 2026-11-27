@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title data-i18n="pageTitle">AttendSafe — посещаемость КазГАСА</title>
+<link rel="stylesheet" href="style.css">
+<script src="translations.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.5 21 6v5.5c0 4.7-3.1 8.2-9 10.2-5.9-2-9-5.5-9-10.2V6z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6.5c-3-2.2-6-3-9-2v14c3-1 6-.2 9 2 3-2.2 6-3 9-2v-14c-3-1-6-.2-9 2zm0 0v14"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="health" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-7 7h6m-3-3v6"/></symbol>
+<symbol id="rules" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.4 15.7A8.8 8.8 0 0 1 8.3 3.6a9 9 0 1 0 12.1 12.1z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m4 16-.8 4.8 4.8-.8L20 8l-4-4zm10-10 4 4"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M4 6h16m-14 0 1 14h10l1-14M9 6V3h6v3m-5 4v6m4-6v6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="plan" viewBox="0 0 24 24"><path d="M3 3h18v18H3zm0 8h10V3m0 8v10m0-5h8"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8zm0 10v8M3 8l9 5 9-5"/></symbol>
+<symbol id="draft" viewBox="0 0 24 24"><path d="M4 4v16h16z"/><path d="M8 12v4h4z"/></symbol>
+</svg>
+<header class="header">
+  <div class="shell topbar">
+    <a href="#home" class="brand"><span class="brand-mark"><svg><use href="#shield"/></svg></span><span>Attend<span class="brand-accent">Safe</span><small data-i18n="university">КазГАСА</small></span></a>
+    <div class="controls">
+      <div class="languages" role="group" aria-label="Язык интерфейса" data-i18n-aria-label="language">
+        <button type="button" aria-pressed="true" data-language="ru" lang="ru" aria-label="Русский">RU</button><button type="button" aria-pressed="false" data-language="kk" lang="kk" aria-label="Қазақша">KZ</button><button type="button" aria-pressed="false" data-language="en" lang="en" aria-label="English">EN</button>
+      </div>
+      <button class="icon-button theme" type="button" aria-label="Включить тёмную тему" title="Включить тёмную тему"><svg><use href="#moon"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="shell" id="home">
+  <section class="hero" aria-labelledby="intro">
+    <div class="hero-copy">
+      <div class="eyebrow"><span></span> <b data-i18n="eyebrow">СТУДЕНЧЕСКИЙ СЕРВИС КАЗГАСА</b></div>
+      <h1 id="intro"><span data-i18n="heroFirst">Контроль</span><br><span data-i18n="heroSecond">посещаемости</span></h1>
+      <p data-i18n="heroDescription">Следите за пропусками по дисциплинам и узнавайте, сколько часов ещё в запасе.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 500 270" fill="none">
+        <defs>
+          <pattern id="blueprint" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#8ed7ff" stroke-opacity=".15"/></pattern>
+          <linearGradient id="shield-fill" x1="170" y1="45" x2="329" y2="223" gradientUnits="userSpaceOnUse"><stop stop-color="#83C9F4" stop-opacity=".48"/><stop offset="1" stop-color="#3278C6" stop-opacity=".1"/></linearGradient>
+          <linearGradient id="shield-line" x1="184" y1="50" x2="350" y2="230" gradientUnits="userSpaceOnUse"><stop stop-color="#c2eaff"/><stop offset="1" stop-color="#4d99df"/></linearGradient>
+          <radialGradient id="art-mask"><stop offset=".6" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+          <mask id="fade"><ellipse cx="265" cy="135" rx="255" ry="163" fill="url(#art-mask)"/></mask>
+        </defs>
+        <g mask="url(#fade)">
+          <path d="M0 0h500v270H0z" fill="url(#blueprint)"/>
+          <g stroke="#91d0f7" stroke-opacity=".39">
+            <circle cx="264" cy="135" r="116" stroke-dasharray="3 6"/><circle cx="264" cy="135" r="101"/><circle cx="264" cy="135" r="133"/>
+            <path d="M68 135h392M264 0v270M168 39l192 192m0-192L168 231" stroke-dasharray="4 5"/>
+            <path d="M110 66h20m-10-10v20m272 137h24m-12-12v24M385 58h18m-9-9v18M119 208h14m-7-7v14"/>
+          </g>
+          <path d="M264 52c23 14 49 22 73 26v57c0 42-29 71-73 88-44-17-73-46-73-88V78c24-4 50-12 73-26Z" fill="#164274"/>
+          <path d="M264 52c23 14 49 22 73 26v57c0 42-29 71-73 88-44-17-73-46-73-88V78c24-4 50-12 73-26Z" fill="url(#shield-fill)" stroke="url(#shield-line)" stroke-width="2"/>
+          <path d="M264 66c20 11 39 18 60 23v46c0 34-22 58-60 74-38-16-60-40-60-74V89c21-5 40-12 60-23Z" stroke="#83C9F4" stroke-opacity=".47"/>
+          <path d="m236 137 19 19 36-38" stroke="#c9eeff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#83C9F4"><circle cx="148" cy="135" r="3"/><circle cx="380" cy="135" r="3"/><circle cx="264" cy="19" r="3"/><circle cx="264" cy="251" r="3"/></g>
+        </g>
+      </svg>
+    </div>
+  </section>
+  <nav class="section-nav" aria-label="Разделы приложения" data-i18n-aria-label="sections">
+    <button type="button" data-panel="courses" aria-pressed="true"><svg><use href="#grid"/></svg><span data-i18n="courses">Мои дисциплины</span></button>
+    <button type="button" data-panel="health-panel" aria-pressed="false"><svg><use href="#health"/></svg><span data-i18n="health">Что делать при болезни</span></button>
+    <button type="button" data-panel="rules-panel" aria-pressed="false"><svg><use href="#rules"/></svg><span data-i18n="rules">Правила университета</span></button>
+  </nav>
+  <section class="panel" id="courses" aria-labelledby="courses-title">
+    <div class="section-heading">
+      <div><h2 id="courses-title" data-i18n="courses">Мои дисциплины</h2><p data-i18n="coursesDescription">Пропуски и запас часов по каждому предмету.</p></div>
+      <button type="button" class="primary" id="add"><svg><use href="#plus"/></svg><span data-i18n="add">Добавить дисциплину</span></button>
+    </div>
+    <dl class="summary" aria-label="Сводка по дисциплинам" data-i18n-aria-label="summary" aria-live="polite">
+      <div><dt data-i18n="summaryTotal">Всего дисциплин</dt><dd id="summary-total">0</dd></div>
+      <div data-tone="warn"><dt data-i18n="summaryRisk">В зоне риска</dt><dd id="summary-risk">0</dd></div>
+      <div data-tone="bad"><dt data-i18n="exceeded">Лимит превышен</dt><dd id="summary-exceeded">0</dd></div>
+    </dl>
+    <p id="storage-warning" class="storage-warning" role="status" hidden></p>
+    <div class="info-card empty-state" id="empty"><h3 data-i18n="empty">Дисциплин пока нет</h3><p data-i18n="emptyDescription">Нажмите «Добавить дисциплину» и укажите учебную нагрузку и пропуски.</p></div>
+    <div class="cards" id="cards" hidden></div>
+  </section>
+  <section class="panel" id="health-panel" aria-labelledby="health-title" hidden>
+    <div class="section-heading"><div><h2 id="health-title" data-i18n="health">Что делать при болезни</h2><p data-i18n="healthDescription">Как сообщить о пропусках и уточнить дальнейшие шаги.</p></div></div>
+    <div class="info-card">
+      <h3 data-i18n="healthReport">Сообщите о пропуске</h3><p data-i18n="healthReportText">Предупредите преподавателя или куратора, что пропустите занятия, и назовите предполагаемые даты отсутствия.</p>
+      <h3 data-i18n="healthDocuments">Уточните, какие документы нужны</h3><p data-i18n="healthDocumentsText">Спросите в деканате, как подтвердить уважительную причину отсутствия и куда передать документы, если они требуются.</p>
+      <h3 data-i18n="healthReturn">После возвращения свяжитесь с преподавателями</h3><p data-i18n="healthReturnText">Узнайте, какие задания вы пропустили и в какие сроки их можно выполнить.</p>
+    </div>
+  </section>
+  <section class="panel" id="rules-panel" aria-labelledby="rules-title" hidden>
+    <div class="section-heading"><div><h2 id="rules-title" data-i18n="rules">Правила университета</h2><p data-i18n="rulesDescription">Где проверить требования к посещаемости.</p></div></div>
+    <div class="info-card">
+      <h3 data-i18n="rulesLimits">Лимиты в AttendSafe</h3>
+      <p data-i18n="rulesLimitsText">Приложение делит пропущенные часы на общее количество часов за семестр и показывает результат в процентах. Допустимый максимум в часах составляет 25% от нагрузки с округлением вниз. До 20% пропуски в норме, от 20% до 25% — зона риска, ровно 25% — лимит достигнут.</p>
+      <h3 data-i18n="policySource">Академическая политика МОК. Правила кредитной технологии обучения (бакалавриат)</h3>
+      <ul class="policy-summary">
+        <li><strong data-i18n="ruleSemester">Страница 7, пункт 4.4</strong>. <span data-i18n="ruleSemesterText">Семестр длится 15 недель.</span></li>
+        <li><strong data-i18n="ruleReporting">Страница 8, пункт 4.10</strong>. <span data-i18n="ruleReportingText">При пропуске занятий необходимо незамедлительно уведомить деканат через корпоративную почту. Медицинские документы нужно предоставить не позднее трёх рабочих дней после возвращения к учёбе.</span></li>
+        <li><strong data-i18n="ruleConsequences">Страница 8, пункт 4.11</strong>. <span data-i18n="ruleConsequencesText">При суммарных пропусках от 20% возникает риск отчисления. Пропуск свыше 25% занятий по дисциплине влечёт автоматический недопуск к экзамену и оценку F. Медицинские документы не аннулируют пропуски в iPortal.</span></li>
+      </ul>
+      <p data-i18n="ruleAdvice">Если пропуски превысили 25%, обратитесь к эдвайзеру, а при уважительной причине — также в деканат, чтобы обсудить дальнейшие действия.</p>
+      <a class="primary" href="https://kazgasa.kz/wp-content/uploads/2025/05/akademicheskaya-politika-bakv.pdf#page=8" target="_blank" rel="noopener noreferrer" data-i18n="openPolicy">Открыть академическую политику</a>
+    </div>
+  </section>
+  <footer><span>AttendSafe</span><span data-i18n="footer">Для студентов КазГАСА</span></footer>
+</main>
+<template id="card-template">
+  <article class="course-card">
+    <div class="card-top"><span class="course-icon"><svg><use/></svg></span><span class="status"></span></div>
+    <h3 dir="auto"></h3>
+    <div class="total"></div>
+    <div class="metric"><span data-i18n="missed">Пропуски</span><strong></strong></div>
+    <div class="meter" role="meter" aria-label="Доля пропущенных часов" data-i18n-aria-label="meter" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+    <div class="details"><div class="limit"><span data-i18n="limit">Допустимый максимум</span><strong></strong></div><div class="reserve"><span data-i18n="reserve">Запас часов</span><strong></strong></div></div>
+    <p class="course-alert" hidden></p>
+    <div class="card-actions">
+      <button type="button" class="edit"><svg><use href="#edit"/></svg><span data-i18n="edit">Редактировать</span></button>
+      <button type="button" class="icon-button delete" aria-label="Удалить" data-i18n-aria-label="delete" title="Удалить" data-i18n-title="delete"><svg><use href="#trash"/></svg></button>
+    </div>
+  </article>
+</template>
+<dialog id="course-dialog" aria-labelledby="dialog-title">
+  <form id="course-form" method="dialog" novalidate>
+    <div class="dialog-heading"><h2 id="dialog-title">Добавить дисциплину</h2><button type="button" class="icon-button" data-close aria-label="Закрыть" data-i18n-aria-label="close"><svg><use href="#close"/></svg></button></div>
+    <label for="name" data-i18n="name">Название дисциплины</label>
+    <input id="name" name="name" maxlength="80" placeholder="Например, архитектурная графика" data-i18n-placeholder="namePlaceholder" required>
+    <label for="hours" data-i18n="hours">Количество часов</label>
+    <div class="form-row"><input id="hours" name="hours" type="number" min="1" step="1" placeholder="60" required><select name="period" aria-label="Период учёта часов" data-i18n-aria-label="period"><option value="semester" data-i18n="semester">За семестр</option><option value="week" data-i18n="week">В неделю</option></select></div>
+    <p class="form-hint" id="semester-load" aria-live="polite"></p>
+    <label for="missed" data-i18n="missedLabel">Пропущено часов за семестр</label>
+    <input id="missed" name="missed" type="number" min="0" step="1" value="0" required>
+    <div class="dialog-actions"><button type="button" class="secondary" data-close data-i18n="cancel">Отмена</button><button class="primary" type="submit" data-i18n="save">Сохранить</button></div>
+  </form>
+</dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-title">
+  <form method="dialog">
+    <div class="dialog-heading"><h2 id="delete-title" data-i18n="deleteCourse">Удалить дисциплину?</h2><button type="button" class="icon-button" data-close aria-label="Закрыть" data-i18n-aria-label="close"><svg><use href="#close"/></svg></button></div>
+    <p id="delete-name" dir="auto"></p>
+    <div class="dialog-actions"><button type="button" class="secondary" data-close autofocus data-i18n="cancel">Отмена</button><button class="danger" type="submit" value="delete" data-i18n="delete">Удалить</button></div>
+  </form>
+</dialog>
+</body>
+</html>
+
